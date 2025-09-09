@@ -1,0 +1,7 @@
+Buatkan lab untuk dom xss & postmessage berdasar real-case & advance bypass mengikuti panduan ini:
+saya lebih senang clean code agar bisa dynamic analisis via inject dom di  debugger misal window.postmessage({xxxxx}) dan window.location = url+param=payload domxss
+saya serahkan kepada anda, buat se-real mungkin & se-advanced mungkin u/ kita bypass proteksinya
+pecah tiap halaman code misal login.js, register.js, oauth.js, main.js, item.js, cart.js, checkout.js, payment.js, confirm-payment.js, payment-success.js, payment-history.js, dll kemudian buat guide.md berisi struktur file & folder lab yang dibuat baru setelah itu kita bahas satu persatu dari fitur login, sampai akhir payment-history
+
+endgoal saya adalah bisa menggunakan fetch untuk steal cookie, localstorage, session storage di lab tersebut
+tolong sesuaikan dengan endgoal saya

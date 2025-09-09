@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Gateway</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 20px; 
+            background: #f5f5f5;
+        }
+        .container { 
+            max-width: 500px; 
+            margin: 0 auto; 
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .status-message {
+            text-align: center;
+            padding: 20px;
+            font-size: 18px;
+        }
+        .success {
+            color: #10b981;
+        }
+        .error {
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="status-message" class="status-message">
+            Payment processing...
+        </div>
+    </div>
+
+    <script>
+        // Vulnerability: postMessage handler tanpa proper origin validation
+        window.addEventListener('message', function(event) {
+            // Weak validation - hanya check origin contains "localhost"
+            if (event.origin.includes('localhost') || 
+                event.origin.includes('vercel.app')) {
+                
+                // Process payment data dari parent window
+                if (event.data.type === 'process_payment') {
+                    console.log('Processing payment:', event.data);
+                    
+                    // Simulate payment processing delay
+                    setTimeout(() => {
+                        // Mock payment processing
+                        const paymentData = {
+                            status: 'success',
+                            transactionId: 'txn_' + Math.random().toString(36).substr(2, 9),
+                            amount: event.data.amount,
+                            currency: event.data.currency,
+                            timestamp: new Date().toISOString()
+                        };
+                        
+                        // Send payment result back to parent
+                        window.parent.postMessage({
+                            type: 'payment_processed',
+                            data: paymentData
+                        }, '*'); // Vulnerable: targetOrigin '*'
+                        
+                        // Update status message
+                        document.getElementById('status-message').textContent = 'Payment processed successfully!';
+                        document.getElementById('status-message').className = 'status-message success';
+                    }, 2000);
+                }
+            } else {
+                console.log('Message from untrusted origin:', event.origin);
+                document.getElementById('status-message').textContent = 'Error: Untrusted origin';
+                document.getElementById('status-message').className = 'status-message error';
+            }
+        });
+    </script>
+</body>
+</html>
